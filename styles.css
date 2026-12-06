@@ -5,6 +5,8 @@
  */
 
 .report-studentsummary {
+    /* stylelint-disable-next-line csstree/validator -- Moodle's stylelint validator predates container queries. */
+    container-type: inline-size;
     --ss-ink: #1f2933;
     --ss-ink-soft: #3e4c59;
     --ss-header-bg: #e4e7eb;
@@ -31,7 +33,7 @@
 
 .report-studentsummary .ss-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1fr;
     gap: 4mm;
 }
 
@@ -43,14 +45,37 @@
     padding: 4mm;
     break-inside: avoid;
     min-width: 0;
+    overflow-wrap: anywhere;
 }
 
-.report-studentsummary .ss-span-4 {
-    grid-column: span 4;
-}
-
+.report-studentsummary .ss-span-4,
 .report-studentsummary .ss-span-2 {
-    grid-column: span 2;
+    grid-column: 1 / -1;
+}
+
+/* The column count follows the width of the report measured in rem, so a larger text size (the browser's, or an
+   accessibility tool that scales the root size) gives fewer, wider boxes instead of clipped labels. */
+/* stylelint-disable-next-line csstree/validator -- as above. */
+@container (min-width: 30rem) {
+    .report-studentsummary .ss-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .report-studentsummary .ss-span-4,
+    .report-studentsummary .ss-span-2 {
+        grid-column: span 2;
+    }
+}
+
+/* stylelint-disable-next-line csstree/validator -- as above. */
+@container (min-width: 48rem) {
+    .report-studentsummary .ss-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .report-studentsummary .ss-span-4 {
+        grid-column: span 4;
+    }
 }
 
 .report-studentsummary .ss-box-header {
@@ -207,17 +232,6 @@
 
 .report-studentsummary .ss-bar::-moz-progress-bar {
     background: var(--ss-box-ink, var(--ss-bar));
-}
-
-/* Narrow screens: stack the boxes. */
-@media (max-width: 767.98px) {
-    .report-studentsummary .ss-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .report-studentsummary .ss-span-4 {
-        grid-column: span 2;
-    }
 }
 
 /* Course tick boxes of the filter form: one per line (the form group wraps its labels in a flex row). */
