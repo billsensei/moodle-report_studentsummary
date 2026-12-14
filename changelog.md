@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.2 (2026-12-14) - beta
+
+- The time shown beside "In activities and resources" no longer breaks across lines (for example "6h / 45 / m") in the Time spent box; where the box is narrow it now sits on its own line under the label.
+- The `LICENSE` file now holds the GNU General Public License v3, matching the file headers, README and `composer.json`. Earlier releases shipped the GNU Affero General Public License text there by mistake.
+- Added the licence header to `styles.css` and a comment explaining the one `PARAM_RAW` value.
+- No database changes, so there is no upgrade step. Purge caches after updating so the new stylesheet is used.
+
 ## 0.6.1 (2026-12-06) - beta
 
 - The summary boxes now change their column count with the width of the report measured in `rem` (container queries: one column, two from 30rem, four from 48rem), not with fixed screen widths. With a larger text size, such as the Accessibility plugin's 200% or 300%, or the browser's, the boxes now stack and the labels stay whole. Before, labels like "Activities completed" were cut off by the next box. Long words in a box now wrap (`overflow-wrap: anywhere`). Print layout is unchanged (four columns).

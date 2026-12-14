@@ -1,4 +1,21 @@
 /*
+ * This file is part of Moodle - https://moodle.org/
+ *
+ * Moodle is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Moodle is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/*
  * Student summary report styles.
  * Everything is scoped to .report-studentsummary or body.report-studentsummary-page so nothing leaks to other pages.
  * Colours are light tints with dark text (WCAG AA) so the page is legible in greyscale print.
@@ -181,6 +198,7 @@
 
 .report-studentsummary .ss-list li {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.5rem;
     border-bottom: 0.2mm solid rgba(31, 41, 51, 0.2);
@@ -189,6 +207,8 @@
 
 .report-studentsummary .ss-list-value {
     font-weight: 700;
+    white-space: nowrap;
+    margin-left: auto;
 }
 
 .report-studentsummary .ss-table {

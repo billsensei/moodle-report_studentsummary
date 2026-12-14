@@ -70,6 +70,7 @@ class setting_boxcolour extends \admin_setting_configcolourpicker {
      * @return string
      */
     private function other_value(string $name): string {
+        // PARAM_RAW: the value is only compared and checked (palette::normalise_hex or palette::preset), never output or stored.
         $submitted = optional_param('s_report_studentsummary_' . $name, null, PARAM_RAW);
         return (string)($submitted ?? get_config('report_studentsummary', $name));
     }
