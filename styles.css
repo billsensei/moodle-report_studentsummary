@@ -62,7 +62,10 @@
     padding: 4mm;
     break-inside: avoid;
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    /* Japanese: break between phrases, not inside a word (browsers without it ignore the line). */
+    /* stylelint-disable-next-line csstree/validator */
+    word-break: auto-phrase;
 }
 
 .report-studentsummary .ss-span-4,

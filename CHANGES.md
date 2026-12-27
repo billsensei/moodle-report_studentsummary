@@ -1,10 +1,8 @@
-# Changes since 0.6.1
+# Changes since 0.6.2
 
 The full history is in `changelog.md`.
 
-## 0.6.2 (2026-12-14) - beta
+## 0.6.3 (2026-12-28) - beta
 
-- The time shown beside "In activities and resources" no longer breaks across lines (for example "6h / 45 / m") in the Time spent box; where the box is narrow it now sits on its own line under the label.
-- The `LICENSE` file now holds the GNU General Public License v3, matching the file headers, README and `composer.json`. Earlier releases shipped the GNU Affero General Public License text there by mistake.
-- Added the licence header to `styles.css` and a comment explaining the one `PARAM_RAW` value.
-- No database changes, so there is no upgrade step. Purge caches after updating so the new stylesheet is used.
+- Japanese text in a narrow box no longer breaks in the middle of a word, for example "サイト利用" split as "サ" and "イト利用" in the Time spent box. The boxes now use `word-break: auto-phrase`, which breaks between phrases in browsers that support it (Chrome and Edge); other browsers keep their normal Japanese line breaking. Long words in other languages still wrap only when they do not fit (`overflow-wrap: break-word` instead of `anywhere`).
+- Stylesheet only: no code or database changes, so there is no upgrade step. Purge caches after updating so the new stylesheet is used.
